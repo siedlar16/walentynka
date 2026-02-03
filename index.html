@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>💘 Walentynki</title>
+
+<style>
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#ffd1dc;
+  font-family: Arial, sans-serif;
+}
+.card{
+  background:white;
+  padding:40px;
+  border-radius:20px;
+  text-align:center;
+  position:relative;
+  width:320px;
+}
+button{
+  padding:12px 20px;
+  font-size:18px;
+  border-radius:10px;
+  border:none;
+  cursor:pointer;
+}
+#yes{background:#ff3b6b;color:white;}
+#no{
+  background:white;
+  border:2px solid #ccc;
+  position:absolute;
+  left:50%;
+  top:75%;
+  transform:translate(-50%,-50%);
+}
+</style>
+</head>
+
+<body>
+<div class="card" id="card">
+  <h1>Będziesz moją Walentynką? 💘</h1>
+  <button id="yes">TAK</button>
+  <button id="no">NIE</button>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const card = document.getElementById("card");
+
+function moveNo(){
+  const maxX = card.offsetWidth - noBtn.offsetWidth;
+  const maxY = card.offsetHeight - noBtn.offsetHeight;
+  noBtn.style.left = Math.random()*maxX + "px";
+  noBtn.style.top = Math.random()*maxY + "px";
+}
+
+noBtn.addEventListener("mouseenter", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+</script>
+</body>
+</html>
